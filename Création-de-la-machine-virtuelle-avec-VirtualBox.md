@@ -1,6 +1,4 @@
-# Création de la machine virtuelle avec VirtualBox 
-
-## 1. Pré-requis 
+# 1. Pré-requis 
 
 1. Installer de VirtualBox : https://www.virtualbox.org/wiki/Downloads
 1. Télécharger Ubuntu 14.04 Desktop :
@@ -8,7 +6,7 @@
   * http://nl.archive.ubuntu.com/ubuntu-cdimages/14.04/release/ubuntu-14.04.5-desktop-amd64+mac.iso
   * http://ftp.funet.fi/pub/Linux/INSTALL/Ubuntu/dvd-releases/releases/14.04/release/ubuntu-14.04.5-desktop-amd64+mac.iso
 
-## 2. Création de la machine virtuelle 
+# 2. Création de la machine virtuelle 
 
 Créer une nouvelle machine virtuelle avec les paramètres suivants : 
 
@@ -33,7 +31,7 @@ Créer une nouvelle machine virtuelle avec les paramètres suivants :
    * Attached to : Bridged Adapter
 1. Cliquer sur _Ok_
 
-## 3. Installation d'Ubuntu 
+# 3. Installation d'Ubuntu 
 
 1. Double-cliquer sur la machine virtuelle nouvellement crée
 1. Sélectionner le fichier .iso précédemment téléchargé (Ubuntu 14.04 64 bits)
@@ -45,29 +43,29 @@ Créer une nouvelle machine virtuelle avec les paramètres suivants :
   * **Crypter les dossiers : oui**
 1. Une fois l'installation terminée, redémarrer la machine virtuelle
 
-## 4. Configuration d'Ubuntu 
+# 4. Configuration d'Ubuntu 
 
 Cette section décrit l'ensemble des lignes de commandes à exécuter pour configurer Ubuntu. Toutes les lignes de commandes sont exécutées depuis un **terminal**.
 
-### 0. Pré-requis 
+## 0. Pré-requis 
 
 ```sh
 $ sudo apt-get update
 ```
 
-### 1. Outils 
+## 1. Outils 
 
 ```sh
 $ sudo apt-get install -y openssh-server git
 ```
 
-### 2. Apache 
+## 2. Apache 
 
 ```sh
 $ sudo apt-get install apache2
 ```
 
-### 3. MySQL 
+## 3. MySQL 
 
 **Saisir _root_ comme mot de passe.**
 
@@ -76,7 +74,7 @@ $ sudo apt-get install mysql-server
 $ sudo apt-get install libmysqlclient-dev
 ```
 
-### 4. ruby 
+## 4. ruby 
 
 L'installation de Ruby se fait grâce à [[https://rvm.io/|RVM]].
 
@@ -97,7 +95,7 @@ $ gem install bundler --no-rdoc --no-ri
 $ sudo apt-get install -y nodejs && sudo ln -sf /usr/bin/nodejs /usr/local/bin/node
 ```
 
-### 5. Passenger 
+## 5. Passenger 
 
 ```sh
 $ sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 561F9B9CAC40B2F7
@@ -137,9 +135,9 @@ PID    VMSize    Private   Name
 ```
 
 
-## 5. Installation des applications 
+# 5. Installation des applications 
 
-### CC Updater (CCU) 
+## CC Updater (CCU) 
 
 ```sh
 $ cd /var/www/
@@ -168,7 +166,7 @@ $ sudo cp ~/cc-updater.conf /etc/apache2/sites-enabled/
 </VirtualHost>
 ```
 
-### Morpho Query Interface (MQI) 
+## Morpho Query Interface (MQI) 
 
 ```sh
 $ cd /var/www/
@@ -199,7 +197,7 @@ Listen 3001
 </VirtualHost>
 ```
 
-## 6. Tester l'installation 
+# 6. Tester l'installation 
 
 Rédémarrer Apache :
 
@@ -212,7 +210,7 @@ Ouvrir Firefox et ouvrir les adresses suivantes :
   * http://localhost/ : l'application CC Updater devrait s'ouvrir
   * http://localhost:3001/ping : l'application Morpho Query Interface (MQI) devrait répondre `pong`.
 
-## 7. Installation du script de mise à jour 
+# 7. Installation du script de mise à jour 
 
 Le script de mise à jour permet de télécharger les mises à jour depuis GitHub, les installer et redémarrer le serveur Apache. Afin de faciliter le lancement de ce script, nous ajoutons une application à la barre de menu Ubuntu.
 
