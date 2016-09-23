@@ -243,7 +243,7 @@ Cliquer sur l'icône ci-dessous, le télécharger et le copier dans `~/Documents
 
 {{:cc-updater:icon.png?50|}}
 
-Télécharger le fichier `cc-updater-updater.desktop` et le copier dans `~/.local/share/applications`.
+Télécharger le fichier [cc-updater-updater.desktop](../blob/master/vm/cc-updater-updater.desktop) et le copier dans `~/.local/share/applications`.
 
 ```sh
 [Desktop Entry]
