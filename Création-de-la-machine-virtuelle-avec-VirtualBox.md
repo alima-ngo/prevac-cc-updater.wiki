@@ -74,7 +74,7 @@ $ sudo apt-get install mysql-server
 $ sudo apt-get install libmysqlclient-dev
 ```
 
-## ruby 
+## Ruby 
 
 L'installation de Ruby se fait grâce à [[https://rvm.io/|RVM]].
 
