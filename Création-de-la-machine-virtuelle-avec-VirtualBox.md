@@ -147,11 +147,7 @@ $ bundle install --deployment --without development test
 $ bundle exec rake assets:precompile db:create db:migrate RAILS_ENV=production
 ```
 
-Télécharger le fichier `cc-updater.conf` et copier le dans le répertoire `/etc/apache2/sites-enabled/`.
-
-```sh
-$ sudo cp ~/cc-updater.conf /etc/apache2/sites-enabled/
-```
+Télécharger le fichier [cc-updater.conf](../blob/master/vm/cc-updater.conf) et copier le dans le répertoire `/etc/apache2/sites-enabled/`.
 
 ```apache
 <VirtualHost localhost:80>
@@ -176,11 +172,7 @@ $ bundle install --deployment --without development test
 $ bundle exec rake db:create RAILS_ENV=production
 ```
 
-Télécharger le fichier `mqi.conf` et copier le dans le répertoire `/etc/apache2/sites-enabled/`.
-
-```sh
-$ sudo cp ~/mqi.conf /etc/apache2/sites-enabled/
-```
+Télécharger le fichier [mqi.conf](../blob/master/vm/mqi.conf) et copier le dans le répertoire `/etc/apache2/sites-enabled/`.
 
 ```apache
 Listen 3001
@@ -217,7 +209,7 @@ Le script de mise à jour permet de télécharger les mises à jour depuis GitHu
 $ mkdir ~/Documents/update_apps
 ```
 
-Télécharger le fichier `update_apps.sh` et le copier dans `~/Documents/update_apps`.
+Télécharger le fichier [update_apps.sh](../blob/master/vm/update_apps.sh) et le copier dans `~/Documents/update_apps`.
 
 ```sh
 #!/bin/bash
@@ -239,9 +231,9 @@ sudo apache2ctl restart
 exit
 ```
 
-Cliquer sur l'icône ci-dessous, le télécharger et le copier dans `~/Documents/update_apps`.
+[Télécharger l'icône](../blob/master/vm/icon.png) ci-dessous et le copier dans `~/Documents/update_apps`.
 
-{{:cc-updater:icon.png?50|}}
+![icon.png](https://github.com/alima-ngo/prevac-cc-updater/blob/master/vm/icon.png)
 
 Télécharger le fichier [cc-updater-updater.desktop](../blob/master/vm/cc-updater-updater.desktop) et le copier dans `~/.local/share/applications`.
 
