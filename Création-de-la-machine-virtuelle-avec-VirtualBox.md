@@ -47,25 +47,25 @@ Créer une nouvelle machine virtuelle avec les paramètres suivants :
 
 Cette section décrit l'ensemble des lignes de commandes à exécuter pour configurer Ubuntu. Toutes les lignes de commandes sont exécutées depuis un **terminal**.
 
-## 0. Pré-requis 
+## Pré-requis 
 
 ```sh
 $ sudo apt-get update
 ```
 
-## 1. Outils 
+## Outils 
 
 ```sh
 $ sudo apt-get install -y openssh-server git
 ```
 
-## 2. Apache 
+## Apache 
 
 ```sh
 $ sudo apt-get install apache2
 ```
 
-## 3. MySQL 
+## MySQL 
 
 **Saisir _root_ comme mot de passe.**
 
@@ -74,7 +74,7 @@ $ sudo apt-get install mysql-server
 $ sudo apt-get install libmysqlclient-dev
 ```
 
-## 4. ruby 
+## ruby 
 
 L'installation de Ruby se fait grâce à [[https://rvm.io/|RVM]].
 
@@ -95,7 +95,7 @@ $ gem install bundler --no-rdoc --no-ri
 $ sudo apt-get install -y nodejs && sudo ln -sf /usr/bin/nodejs /usr/local/bin/node
 ```
 
-## 5. Passenger 
+## Passenger 
 
 ```sh
 $ sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 561F9B9CAC40B2F7
@@ -133,7 +133,6 @@ PID    VMSize    Private   Name
 12531  149.5 MB  1.4 MB    Passenger ust-router
 ...
 ```
-
 
 # 5. Installation des applications 
 
