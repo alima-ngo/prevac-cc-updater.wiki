@@ -56,7 +56,7 @@ $ sudo apt-get update
 ## Outils 
 
 ```sh
-$ sudo apt-get install -y openssh-server git
+$ sudo apt-get install -y openssh-server git gnumeric
 ```
 
 ## Apache 
