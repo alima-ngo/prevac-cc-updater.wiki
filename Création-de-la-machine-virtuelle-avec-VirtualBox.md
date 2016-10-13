@@ -237,7 +237,7 @@ La mise à jour de Cron est nécessaire pour que le script `update_apps.sh` puis
 $ sudo crontab -e
 ```
 
-Ajouter la ligne `@ reboot /home/dm/Documents/update_apps/update_myself.sh` à la fin du fichier.
+Ajouter la ligne `@reboot /home/dm/Documents/update_apps/update_myself.sh` à la fin du fichier.
 
 ## Icône
 
