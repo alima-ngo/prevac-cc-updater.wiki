@@ -234,7 +234,7 @@ $ chmod +x ~/Documents/update_apps/update_myself.sh
 La mise à jour de Cron est nécessaire pour que le script `update_apps.sh` puisse se mettre à jour.
 
 ```sh
-$ sudo crontab -e
+$ crontab -e
 ```
 
 Ajouter la ligne `@reboot /home/dm/Documents/update_apps/update_myself.sh` à la fin du fichier.
