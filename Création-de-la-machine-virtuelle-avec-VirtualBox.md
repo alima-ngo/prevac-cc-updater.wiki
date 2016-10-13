@@ -205,15 +205,37 @@ Ouvrir Firefox et ouvrir les adresses suivantes :
 
 Le script de mise à jour permet de télécharger les mises à jour depuis GitHub, les installer et redémarrer le serveur Apache. Afin de faciliter le lancement de ce script, nous ajoutons une application à la barre de menu Ubuntu.
 
+## update_apps.sh
+
 ```sh
 $ mkdir ~/Documents/update_apps
 ```
 
 Télécharger le fichier [update_apps.sh](../blob/master/vm/update_apps.sh) et le copier dans `~/Documents/update_apps`.
 
+S'assurer que le script est executable :
+
+```sh
+$ chmod +x ~/Documents/update_apps/update_apps.sh
+```
+
+## update_myself.sh
+
+Télécharger le fichier [update_myself.sh](../blob/master/vm/update_myself.sh) et le copier dans `~/Documents/update_apps`.
+
+S'assurer que le script est executable :
+
+```sh
+$ chmod +x ~/Documents/update_apps/update_myself.sh
+```
+
+## Icône
+
 [Télécharger l'icône](../blob/master/vm/icon.png) ci-dessous et le copier dans `~/Documents/update_apps`.
 
 ![icon.png](https://github.com/alima-ngo/prevac-cc-updater/blob/master/vm/icon.png)
+
+## Barre de lancement
 
 Télécharger le fichier [cc-updater-updater.desktop](../blob/master/vm/cc-updater-updater.desktop) et le copier dans `~/.local/share/applications`.
 
