@@ -211,42 +211,11 @@ $ mkdir ~/Documents/update_apps
 
 Télécharger le fichier [update_apps.sh](../blob/master/vm/update_apps.sh) et le copier dans `~/Documents/update_apps`.
 
-```sh
-#!/bin/bash
-
-CCU_PATH=/var/www/prevac-cc-updater
-MQI_PATH=/var/www/prevac-morpho-query-interface
-
-cd $CCU_PATH
-git pull
-bundle install --deployment --without development test
-bundle exec rake assets:precompile db:migrate RAILS_ENV=production
-
-cd $MQI_PATH
-git pull
-bundle install --deployment --without development test
-
-sudo apache2ctl restart
-
-exit
-```
-
 [Télécharger l'icône](../blob/master/vm/icon.png) ci-dessous et le copier dans `~/Documents/update_apps`.
 
 ![icon.png](https://github.com/alima-ngo/prevac-cc-updater/blob/master/vm/icon.png)
 
 Télécharger le fichier [cc-updater-updater.desktop](../blob/master/vm/cc-updater-updater.desktop) et le copier dans `~/.local/share/applications`.
-
-```sh
-[Desktop Entry]
-Name=Mise a jour
-Comment=Mise a jour de CC Updater
-Exec=/home/dm/Documents/update_apps/update_apps.sh
-Icon=/home/dm/Documents/update_apps/icon.png
-Terminal=true
-Type=Application
-StartupNotify=true
-```
 
 A ce stade il faut fermer la session et se reconnecter afin que l'application de de mise à jour soit disponible depuis le menu Ubuntu.
 
