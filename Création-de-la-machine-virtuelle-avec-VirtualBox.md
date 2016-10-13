@@ -219,26 +219,6 @@ S'assurer que le script est executable :
 $ chmod +x ~/Documents/update_apps/update_apps.sh
 ```
 
-## update_myself.sh
-
-Ce script permet la l'auto mise à jour du script `update_apps.sh`. Télécharger le fichier [update_myself.sh](../blob/master/vm/update_myself.sh) et le copier dans `~/Documents/update_apps`.
-
-S'assurer que le script est executable :
-
-```sh
-$ chmod +x ~/Documents/update_apps/update_myself.sh
-```
-
-## Crontab
-
-La mise à jour de Cron est nécessaire pour que le script `update_apps.sh` puisse se mettre à jour.
-
-```sh
-$ crontab -e
-```
-
-Ajouter la ligne `@reboot /home/dm/Documents/update_apps/update_myself.sh` à la fin du fichier.
-
 ## Icône
 
 [Télécharger l'icône](../blob/master/vm/icon.png) ci-dessous et le copier dans `~/Documents/update_apps`.
