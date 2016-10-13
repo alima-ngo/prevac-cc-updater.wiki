@@ -76,7 +76,7 @@ $ sudo apt-get install libmysqlclient-dev
 
 ## Ruby 
 
-L'installation de Ruby se fait grâce à [[https://rvm.io/|RVM]].
+L'installation de Ruby se fait grâce à [RVM](https://rvm.io/).
 
 ```sh
 $ sudo apt-get install -y curl gnupg build-essential
