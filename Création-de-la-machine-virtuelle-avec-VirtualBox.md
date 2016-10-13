@@ -138,6 +138,8 @@ PID    VMSize    Private   Name
 
 ## CC Updater (CCU) 
 
+### Code source
+
 ```sh
 $ cd /var/www/
 $ sudo git clone https://github.com/alima-ngo/prevac-cc-updater.git
@@ -147,21 +149,37 @@ $ bundle install --deployment --without development test
 $ bundle exec rake assets:precompile db:create db:migrate RAILS_ENV=production
 ```
 
-Télécharger le fichier [cc-updater.conf](../blob/master/vm/cc-updater.conf) et copier le dans le répertoire `/etc/apache2/sites-enabled/`.
+### Secrets
 
-```apache
-<VirtualHost localhost:80>
-  DocumentRoot /var/www/prevac-cc-updater/public
-  PassengerRuby /usr/local/rvm/gems/ruby-2.3.0/wrappers/ruby
-  <Directory /var/www/prevac-cc-updater/public>
-    Allow from all
-    Options -MultiViews
-    Require all granted
-  </Directory>
-</VirtualHost>
+Préparer le fichier `secrets.yml` :
+
+```sh
+$ cd /var/www/prevac-cc-updater
+$ cp config/secrets-sample.yml config/secrets.yml
+$ rake secret
+```
+
+Copier la clé générée dans le presse papier
+
+Ouvrir le fichier `config/secrets.yml` et compléter les valeurs pour l'environnement de production :
+
+* _secret_key_base_ : coller la clé précédemment générée
+* _cc_hq_email_ : email associer au compte CommCare HQ (guinee.respit.prevac@alima-ngo.org)
+* _cc_hq_password_ : mot de passe du compte CommCare HQ
+
+### Configuration Apache
+
+### Configuration Apache
+
+Copier le fichier de configuration Apache :
+
+```sh
+$ sudo cp /var/www/prevac-cc-updater/vm/cc-updater.conf /etc/apache2/sites-enabled/
 ```
 
 ## Morpho Query Interface (MQI) 
+
+### Code source
 
 ```sh
 $ cd /var/www/
@@ -172,20 +190,28 @@ $ bundle install --deployment --without development test
 $ bundle exec rake db:create RAILS_ENV=production
 ```
 
-Télécharger le fichier [mqi.conf](../blob/master/vm/mqi.conf) et copier le dans le répertoire `/etc/apache2/sites-enabled/`.
+### Secrets
 
-```apache
-Listen 3001
+Préparer le fichier `secrets.yml` :
 
-<VirtualHost localhost:3001>
-  DocumentRoot /var/www/prevac-morpho-query-interface/public
-  PassengerRuby /usr/local/rvm/gems/ruby-2.3.0/wrappers/ruby
-  <Directory /var/www/prevac-morpho-query-interface/public>
-    Allow from all
-    Options -MultiViews
-    Require all granted
-  </Directory>
-</VirtualHost>
+```sh
+$ cd /var/www/prevac-morpho-query-interface
+$ cp config/secrets-sample.yml config/secrets.yml
+$ rake secret
+```
+
+Copier la clé générée dans le presse papier
+
+Ouvrir le fichier `config/secrets.yml` et compléter les valeurs pour l'environnement de production :
+
+* _secret_key_base_ : coller la clé précédemment générée
+
+### Configuration Apache
+
+Copier le fichier de configuration Apache :
+
+```sh
+$ sudo cp /var/www/prevac-cc-updater/vm/mqi.conf /etc/apache2/sites-enabled/
 ```
 
 # 6. Tester l'installation 
@@ -205,29 +231,27 @@ Ouvrir Firefox et ouvrir les adresses suivantes :
 
 Le script de mise à jour permet de télécharger les mises à jour depuis GitHub, les installer et redémarrer le serveur Apache. Afin de faciliter le lancement de ce script, nous ajoutons une application à la barre de menu Ubuntu.
 
-## update_apps.sh
+## Script
 
 ```sh
 $ mkdir ~/Documents/update_apps
-```
-
-Télécharger le fichier [update_apps.sh](../blob/master/vm/update_apps.sh) et le copier dans `~/Documents/update_apps`.
-
-S'assurer que le script est executable :
-
-```sh
+$ cp /var/www/prevac-cc-updater/vm/update_apps.sh ~/Documents/update_apps/
 $ chmod +x ~/Documents/update_apps/update_apps.sh
 ```
 
 ## Icône
 
-[Télécharger l'icône](../blob/master/vm/icon.png) ci-dessous et le copier dans `~/Documents/update_apps`.
+```sh
+$ cp /var/www/prevac-cc-updater/vm/icon.png ~/Documents/update_apps/
+```
 
 ![icon.png](https://github.com/alima-ngo/prevac-cc-updater/blob/master/vm/icon.png)
 
 ## Barre de lancement
 
-Télécharger le fichier [cc-updater-updater.desktop](../blob/master/vm/cc-updater-updater.desktop) et le copier dans `~/.local/share/applications`.
+```sh
+$ cp /var/www/prevac-cc-updater/vm/cc-updater-updater.desktop ~/.local/share/applications/
+```
 
 A ce stade il faut fermer la session et se reconnecter afin que l'application de de mise à jour soit disponible depuis le menu Ubuntu.
 
